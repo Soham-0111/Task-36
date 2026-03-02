@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Native Accordion</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f4f6f9;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.accordion{
+  width:400px;
+}
+
+details{
+  background:#fff;
+  border-radius:8px;
+  margin-bottom:12px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.08);
+  overflow:hidden;
+  transition:0.3s ease;
+}
+
+summary{
+  padding:15px 20px;
+  cursor:pointer;
+  font-weight:600;
+  list-style:none;
+  position:relative;
+}
+
+/* Remove default arrow */
+summary::-webkit-details-marker{
+  display:none;
+}
+
+/* Custom arrow */
+summary::after{
+  content:"+";
+  position:absolute;
+  right:20px;
+  font-size:20px;
+  transition:0.3s ease;
+}
+
+/* Rotate icon when open */
+details[open] summary::after{
+  content:"−";
+}
+
+.content{
+  padding:0 20px 15px;
+  color:#555;
+  line-height:1.6;
+}
+</style>
+</head>
+<body>
+
+<div class="accordion">
+
+  <details>
+    <summary>What is HTML?</summary>
+    <div class="content">
+      HTML (HyperText Markup Language) is the standard language used to create webpages and web applications.
+    </div>
+  </details>
+
+  <details>
+    <summary>What is CSS?</summary>
+    <div class="content">
+      CSS (Cascading Style Sheets) is used to style and layout web pages, including colors, fonts, and spacing.
+    </div>
+  </details>
+
+  <details>
+    <summary>What is JavaScript?</summary>
+    <div class="content">
+      JavaScript is a programming language that allows you to create dynamic and interactive web content.
+    </div>
+  </details>
+
+</div>
+
+</body>
+</html>
